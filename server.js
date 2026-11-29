@@ -76,6 +76,19 @@ app.post('/api/enquiries', async (req, res) => {
   }
 });
 
+// Health Check Endpoint for UptimeRobot
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "OK",
+        message: "Server is running",
+        timestamp: new Date().toISOString()
+    });
+});
+
+app.head("/health", (req, res) => {
+    res.status(200).end();
+});
+
 // GET Route: Fetch all enquiries so you can view them!
 app.get('/api/enquiries', async (req, res) => {
   try {
